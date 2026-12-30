@@ -245,6 +245,7 @@ immortalwrt-<版本号>-<时间戳>-zte-zx279133-star_sg350h-initramfs.itb
 - **默认主题**：`files/etc/config/luci` 将 `/luci-static/lusion` 设为默认主题；`files/etc/uci-defaults/` 中覆盖的 Lusion、Design、Vantage、Carbon 与 `99-zx279133-theme` 脚本只负责注册主题和迁移失效的 Bootstrap 默认值，不会在首次启动或升级时覆盖当前有效主题
 - **排除 Bootstrap 主题**：上游 `luci`、`luci-light`、`default-settings` 及其中文包会通过依赖强制选入 `luci-theme-bootstrap`。`plugins.conf` 因此关闭这些元包，并显式保留 `luci-app-package-manager`、`rpcd-mod-rrdns`；原 `default-settings` 的时区、NTP、DNS 与中文软件源初始化脚本已原样放入 `files/etc/uci-defaults/99-default-settings*`
 - **中文界面**：`CONFIG_LUCI_LANG_zh_Hans=y`，已启用包的中文翻译自动编入；`files/etc/config/luci` 中 `lang` 为 `auto`，按浏览器语言自动选择
+- **隐藏 WireGuard 菜单**：上游 ZX279133 平台通过 Kconfig `select` 强制编入 WireGuard 三件套，无法从 `plugins.conf` 禁用；`files/etc/uci-defaults/99-hide-wireguard` 在首次启动时删除 `luci-proto-wireguard` 的菜单 JSON，隐藏「状态 → WireGuard」入口，内核模块与接口协议选项保留
 
 完整清单在每次 Release 的 `packages-<机型>.txt` 附件里，可逐项核对。`plugins.conf` 中仍保留 ZeroTier、Lucky、FlowProxy、LXC、Docker、fwupdate、dae 等注释项，需要时取消注释并在 `packages.extra.conf` / `feeds.extra.conf` 补齐来源即可。
 
