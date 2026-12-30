@@ -18,7 +18,6 @@ define Package/pig
   CATEGORY:=Network
   TITLE:=Prism-RS (Prism Rs) prebuilt
   DEPENDS:=+curl +ca-bundle
-  PROVIDES:=pig-any
 endef
 
 define Package/pig/description
