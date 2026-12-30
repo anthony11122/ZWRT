@@ -4,6 +4,5 @@
 # 内核模块、wg 工具与 WireGuard 接口协议选项保持不变。
 
 rm -f /usr/share/luci/menu.d/luci-proto-wireguard.json
-rm -rf /tmp/luci-indexcache* /tmp/luci-modulecache
 
 exit 0
