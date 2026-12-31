@@ -64,7 +64,7 @@ on:
         type: boolean
         default: false
       dev_zte_f7615mv3:
-        description: 'F7615MV3（仅 itb）'
+        description: 'F7615MV3'
         type: boolean
         default: false
       dev_zte_f7615mv30:
@@ -726,10 +726,6 @@ jobs:
             if [ "${DEVICE}" = "zte_g7715v5" ]; then
               echo
               echo "> **G7715V5 注意**：本固件改用持久化 NAND UBI 布局（16 MiB kernel + 217 MiB UBI），会覆盖原厂 kernel2/rootfs2 等分区，已无原厂双系统后路，刷前务必备份原厂固件。Wi-Fi 7（QCN9224）驱动仍待上游修复。"
-            fi
-            if [ "${DEVICE}" = "zte_f7615mv3" ]; then
-              echo
-              echo "> **F7615MV3 注意**：当前为 Stage-1，仅产出内存引导的 \`initramfs.itb\`，不生成 \`sysupgrade.bin\`，暂不适合直接刷入 NAND。"
             fi
             echo
             echo "刷机有风险，务必确认机型匹配，并保留原厂固件备份；刷入后首次登录建议立刻修改密码。"
